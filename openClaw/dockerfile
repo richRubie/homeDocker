@@ -1,0 +1,18 @@
+FROM openclaw/openclaw:latest
+
+USER root
+
+# Install poppler-utils for PDF text extraction (pdftotext)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    poppler-utils \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install gogcli ARM64 binary for Raspberry Pi
+ARG GOG_VERSION=0.48.2
+RUN curl -fsSL "https://github.com/openclaw/gogcli/releases/download/v${GOG_VERSION}/gogcli_${GOG_VERSION}_linux_arm64.tar.gz" \
+    | tar -xz -C /usr/local/bin gog \
+    && chmod +x /usr/local/bin/gog
+
+USER node
